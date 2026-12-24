@@ -76,3 +76,7 @@ tshark -n -r sample_traffic.pcap -d tcp.port==30561,http -2 -Y "http.response.co
 ### 2. Чем capture filter отличается от display filter?
 
 Фильтр захвата определяет, какие пакеты попадут в файл. Например, при захвате с `tcp port 30561` запрос DNS из кадра 21 в файл бы не попал. [Отображающий фильтр](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkDisplayFilterSection.html) лишь меняет список видимых кадров. После снятия фильтра `tcp.port == 30561` кадр 21 снова виден.
+
+### 3. Почему в этом дампе читается тело HTTP?
+
+В этом обмене приложение передало JSON по TCP без шифрования TLS и без сжатия тела. Wireshark разобрал заголовки HTTP и показал следующие за ними байты как JSON. Например, в кадре 6 читаются строка `hello` и число `7`.
