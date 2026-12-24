@@ -1,5 +1,7 @@
 # ПЗ 61. Анализ сетевого трафика в Wireshark
 
+В [отчёте по варианту Б](REPORT.md) разобран учебный файл [sample_traffic.pcap](sample_traffic.pcap).
+
 ## Подготовка
 Нужны Wireshark с Npcap (на Windows) и Node.js 20+.
 Если Wireshark не видит трафик localhost, проверьте наличие Npcap Loopback Adapter.
