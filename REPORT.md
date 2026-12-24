@@ -72,3 +72,7 @@ tshark -n -r sample_traffic.pcap -d tcp.port==30561,http -2 -Y "http.response.co
 | `dns.flags.response == 1` | Ответы DNS | Нет |
 | `tcp.stream == 0` | Первое соединение | 1–10 |
 | `tls` | Распознанный трафик TLS | Нет |
+
+### 2. Чем capture filter отличается от display filter?
+
+Фильтр захвата определяет, какие пакеты попадут в файл. Например, при захвате с `tcp port 30561` запрос DNS из кадра 21 в файл бы не попал. [Отображающий фильтр](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkDisplayFilterSection.html) лишь меняет список видимых кадров. После снятия фильтра `tcp.port == 30561` кадр 21 снова виден.
